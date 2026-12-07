@@ -30,6 +30,9 @@ export const MUSIC_STATIONS: RadioKey[] = ["paradise", "rock", "mellow", "groove
 
 export type RadioKey = keyof typeof RADIO_STATIONS;
 
+/** Turkish stations listed by `!radyo` after choosing "Turkce". */
+export const TURKISH_STATIONS: RadioKey[] = ["kafaradyo", "cnnturk", "trthaber", "haberturk", "damarfm"];
+
 export async function playRadio(client: Lavamusic, ctx: Context, key: RadioKey): Promise<any> {
 	const s = RADIO_STATIONS[key];
 	return await playStream(client, ctx, s.name, s.url, s.site);
