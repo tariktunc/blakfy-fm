@@ -1,3 +1,4 @@
+import { markScheduledRadioStopped } from "../../utils/radioSchedule";
 import { I18N } from "../../structures/I18n";
 import { Command, type Context, type Lavamusic } from "../../structures/index";
 import { EmbedLinks, ReadMessageHistory, SendMessages, ViewChannel } from "../../utils/Permissions";
@@ -36,6 +37,7 @@ export default class Stop extends Command {
 		const player = client.manager.getPlayer(ctx.guild.id);
 		const embed = this.client.embed();
 		if (!player) return await ctx.sendMessage(ctx.locale(I18N.events.message.no_music_playing));
+		markScheduledRadioStopped(client, ctx.guild.id);
 		player.stopPlaying(true, false);
 
 		return await ctx.sendMessage({

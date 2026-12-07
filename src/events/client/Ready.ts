@@ -4,7 +4,7 @@ import { env } from "../../env";
 import { Event, type Lavamusic } from "../../structures/index";
 import logger from "../../structures/Logger";
 import { LavamusicEventType } from "../../types/events";
-import { startRadioSchedule } from "../../utils/radioSchedule";
+import { startAdminApi } from "../../utils/adminApi";
 export default class Ready extends Event {
 	constructor(client: Lavamusic, file: string) {
 		super(client, file, {
@@ -35,6 +35,6 @@ export default class Ready extends Event {
 			logger.warn("Top.gg token not found. Skipping auto poster.");
 		}
 		await this.client.manager.init({ ...this.client.user!, shards: "auto" });
-		startRadioSchedule(this.client);
+		startAdminApi(this.client);
 	}
 }

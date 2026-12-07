@@ -31,6 +31,7 @@ export default class VoiceStateUpdate extends Event {
 			botMember?.voice?.channelId;
 
 		if (newState.id === this.client.user!.id && oldState.channelId && !newState.channelId) {
+			logger.warn(`[VOICE] Bot ses kanalından ayrıldı/atıldı (kanal ${oldState.channelId}).`);
 			if (!is247) {
 				try {
 					await player.destroy();
@@ -42,6 +43,9 @@ export default class VoiceStateUpdate extends Event {
 		}
 
 		if (botMember !== null && !botVoiceChannelId && !is247 && player) {
+			// Scheduled radio may be mid-join (player exists, bot not in VC yet).
+			if (player.get("scheduledRadio")) return;
+			logger.warn("[VOICE] Bot ses kanalında görünmüyor, oynatıcı kapatılıyor.");
 			try {
 				await player.destroy();
 			} catch (err) {
@@ -185,6 +189,7 @@ export default class VoiceStateUpdate extends Event {
 				if (is247) return;
 				// Scheduled Kafa Radyo stays in the channel even when empty.
 				if (isScheduledRadioHolding(client, newState.guild.id)) return;
+				logger.info("[VOICE] Kanal 5 sn boş kaldı, bot çıkıyor.");
 				try {
 					await latestPlayer.destroy();
 				} catch (err) {
